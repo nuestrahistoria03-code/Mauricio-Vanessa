@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Nos Casamos! - Vanessa & Mauricio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Dancing+Script:wght@400;600;700&family=Montserrat:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --vinotinto: #801326;
+            --dorado: #c5a059;
+            --naranja-dragon: #ff6600;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #000000;
+            font-family: 'Dancing Script', cursive;
+            margin: 0;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* --- TIPOGRAFÍAS --- */
+        .fuente-titulos-cursiva { 
+            font-family: 'Alex Brush', cursive; 
+            color: var(--vinotinto);
+        }
+        .fuente-negra-cursiva { 
+            font-family: 'Dancing Script', cursive;
+            color: #000000;
+            font-weight: 600;
+        }
+
+        /* --- PANTALLA INICIAL RESPONSIVA --- */
+        .orbit-container {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        @media (min-width: 640px) {
+            .orbit-container {
+                width: 320px;
+                height: 320px;
+            }
+        }
+
+        .ball {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #ffd966, #ffb100 50%, var(--naranja-dragon));
+            box-shadow: 0 10px 25px rgba(255, 102, 0, 0.4), inset -3px -3px 10px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+        }
+
+        .ball-main {
+            width: 120px;
+            height: 120px;
+            z-index: 50;
+            cursor: pointer;
+            animation: pulseMain 2s infinite ease-in-out;
+            box-shadow: 0 0 50px rgba(255, 177, 0, 0.6);
+        }
+        @media (min-width: 640px) {
+            .ball-main {
+                width: 150px;
+                height: 150px;
+            }
+        }
+
+        @keyframes pulseMain {
+            0%, 100% { transform: scale(1); filter: brightness(1); }
+            50% { transform: scale(1.08); filter: brightness(1.2); }
+        }
+
+        .ball-small {
+            width: 40px;
+            height: 40px;
+            animation: orbit linear infinite;
+        }
+        @media (min-width: 640px) {
+            .ball-small {
+                width: 48px;
+                height: 48px;
+            }
+        }
+
+        .stars-red {
+            color: #cc0000;
+            font-weight: bold;
+            line-height: 0.7;
+            text-align: center;
+            font-size: 10px;
+            pointer-events: none;
+        }
+
+        @keyframes orbit {
+            from { transform: rotate(var(--rot)) translateX(110px) rotate(calc(-1 * var(--rot))); }
+            to { transform: rotate(calc(var(--rot) + 360deg)) translateX(110px) rotate(calc(-1 * (var(--rot) + 360deg))); }
+        }
+        @media (min-width: 640px) {
+            @keyframes orbit {
+                from { transform: rotate(var(--rot)) translateX(130px) rotate(calc(-1 * var(--rot))); }
+                to { transform: rotate(calc(var(--rot) + 360deg)) translateX(130px) rotate(calc(-1 * (var(--rot) + 360deg))); }
+            }
+        }
+
+        /* --- CORAZONES --- */
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) scale(0.4); opacity: 0; }
+            15% { opacity: 0.9; }
+            85% { opacity: 0.9; }
+            100% { transform: translateY(-25vh) scale(1.8); opacity: 0; }
+        }
+
+        .heart-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 100;
+            color: #ffb3c1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: floatUp 8s linear infinite;
+        }
+
+        /* --- TARJETA AJUSTABLE --- */
+        .invitation-card {
+            width: 92%; /* Ajuste para móviles para que el borde se vea */
+            max-width: 500px;
+            margin: 20px auto;
+            background-color: #fdfaf5;
+            background-image: url('https://www.transparenttextures.com/patterns/linen-paper.png');
+            box-shadow: 0 30px 100px rgba(0,0,0,0.2);
+            border-radius: 40px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(197, 160, 89, 0.2);
+        }
+        @media (min-width: 640px) {
+            .invitation-card {
+                border-radius: 50px;
+                width: 100%;
+            }
+        }
+
+        .section-block {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 20px;
+            position: relative;
+        }
+
+        .btn-principal {
+            background: linear-gradient(135deg, var(--vinotinto) 0%, #a01a2d 100%);
+            color: white;
+            padding: 16px 20px;
+            border-radius: 100px;
+            font-weight: 800;
+            display: inline-block;
+            transition: all 0.3s;
+            box-shadow: 0 10px 25px rgba(128, 19, 38, 0.3);
+            width: 90%;
+            max-width: 320px;
+            text-align: center;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        @media (min-width: 640px) {
+            .btn-principal {
+                padding: 18px 30px;
+                font-size: 0.9rem;
+            }
+        }
+        
+        /* --- CUENTA REGRESIVA --- */
+        .countdown-box {
+            background: white;
+            border: 2px solid var(--vinotinto);
+            border-radius: 15px;
+            padding: 12px 5px;
+            min-width: 70px;
+            box-shadow: 0 10px 25px rgba(128, 19, 38, 0.1);
+        }
+        @media (min-width: 640px) {
+            .countdown-box {
+                border-radius: 20px;
+                padding: 15px 5px;
+                min-width: 85px;
+            }
+        }
+
+        .arrow-down-nav {
+            margin-top: 30px;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+            color: var(--vinotinto);
+            opacity: 0.7;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-10px);}
+            60% {transform: translateY(-5px);}
+        }
+
+        #music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border: 2px solid var(--vinotinto);
+            cursor: pointer;
+        }
+
+        #youtube-player-container {
+            position: absolute;
+            top: -1000px;
+            left: -1000px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="youtube-player-container"><div id="player"></div></div>
+    <div id="heartLayer"></div>
+
+    <div id="music-control" class="hidden" onclick="toggleMusic()">
+        <svg id="music-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--vinotinto)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+    </div>
+
+    <!-- PANTALLA INICIAL -->
+    <div id="intro" class="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-[#fdfaf5] overflow-hidden">
+        <h2 class="fuente-titulos-cursiva text-5xl sm:text-7xl mb-4 text-center px-6">Un Deseo Concedido</h2>
+        <p class="fuente-negra-cursiva text-lg sm:text-2xl text-black mb-12 text-center px-4">Toca la esfera central para abrir la invitación</p>
+
+        <div class="orbit-container">
+            <div class="ball ball-small" style="--rot: 0deg; animation-duration: 9s;"><div class="stars-red">★</div></div>
+            <div class="ball ball-small" style="--rot: 60deg; animation-duration: 11s;"><div class="stars-red">★ ★</div></div>
+            <div class="ball ball-small" style="--rot: 120deg; animation-duration: 13s;"><div class="stars-red">★<br>★ ★</div></div>
+            <div class="ball ball-small" style="--rot: 180deg; animation-duration: 10s;"><div class="stars-red">★ ★<br>★ ★ ★</div></div>
+            <div class="ball ball-small" style="--rot: 240deg; animation-duration: 12s;"><div class="stars-red">★ ★ ★<br>★ ★ ★</div></div>
+            <div class="ball ball-small" style="--rot: 300deg; animation-duration: 14s;"><div class="stars-red">★ ★ ★<br>★ ★ ★ ★</div></div>
+
+            <div class="ball ball-main" onclick="startExperience()">
+                <div class="stars-red text-2xl sm:text-4xl">★ ★<br>★ ★</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- INVITACIÓN PRINCIPAL -->
+    <div id="mainContent" class="hidden opacity-0 transition-opacity duration-1000">
+        <div class="invitation-card">
+            
+            <div class="h-3 bg-gradient-to-r from-orange-400 via-red-900 to-orange-400"></div>
+
+            <!-- BIENVENIDA -->
+            <section id="welcome" class="section-block text-center">
+                <p class="fuente-titulos-cursiva text-6xl sm:text-7xl mb-12">¡Nos Casamos!</p>
+                <div class="space-y-4 sm:space-y-6 mb-12">
+                    <h1 class="fuente-negra-cursiva text-4xl sm:text-6xl leading-tight px-6">Vanessa Salcedo A.</h1>
+                    <div class="flex items-center justify-center gap-4 py-2 sm:py-4">
+                        <div class="h-[1px] w-8 sm:w-12 bg-black opacity-30"></div>
+                        <span class="fuente-titulos-cursiva text-4xl sm:text-5xl text-black opacity-50">&</span>
+                        <div class="h-[1px] w-8 sm:w-12 bg-black opacity-30"></div>
+                    </div>
+                    <h1 class="fuente-negra-cursiva text-4xl sm:text-6xl leading-tight px-6">Mauricio Sánchez B.</h1>
+                </div>
+                <div class="px-6 sm:px-8 py-10 bg-pink-50/20 relative w-full mb-8">
+                    <p class="fuente-negra-cursiva text-2xl sm:text-3xl leading-relaxed px-4">
+                        "Hay momentos en la vida que son especiales por sí solos, pero compartirlos con las personas que queremos los hace inolvidables."
+                    </p>
+                </div>
+                <div class="arrow-down-nav" onclick="scrollToId('date-section')">
+                    <svg width="40" height="40" class="sm:w-[50px] sm:h-[50px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13l5 5 5-5M7 6l5 5 5-5"/></svg>
+                </div>
+            </section>
+
+            <!-- FECHA -->
+            <section id="date-section" class="section-block text-center border-t border-stone-100">
+                <h3 class="fuente-titulos-cursiva text-6xl sm:text-7xl mb-8">La Fecha</h3>
+                
+                <div class="bg-white/80 py-10 sm:py-12 px-4 rounded-[40px] sm:rounded-[50px] border border-pink-100 shadow-sm mb-12 w-[92%] sm:w-[90%] mx-auto relative overflow-hidden">
+                    <p class="fuente-negra-cursiva text-3xl sm:text-5xl">Sábado, 21 de Marzo</p>
+                    <p class="fuente-negra-cursiva text-4xl sm:text-6xl mt-4">2026</p>
+                    <p class="fuente-negra-cursiva text-2xl sm:text-3xl mt-6 opacity-60">3:00 P.M.</p>
+                </div>
+
+                <div class="flex justify-center gap-2 sm:gap-3">
+                    <div class="countdown-box"><div id="days" class="text-2xl sm:text-4xl font-black text-[#801326]">00</div><div class="fuente-negra-cursiva text-[10px] sm:text-[12px] uppercase text-black">Días</div></div>
+                    <div class="countdown-box"><div id="hours" class="text-2xl sm:text-4xl font-black text-[#801326]">00</div><div class="fuente-negra-cursiva text-[10px] sm:text-[12px] uppercase text-black">Horas</div></div>
+                    <div class="countdown-box"><div id="mins" class="text-2xl sm:text-4xl font-black text-[#801326]">00</div><div class="fuente-negra-cursiva text-[10px] sm:text-[12px] uppercase text-black">Mins</div></div>
+                    <div class="countdown-box"><div id="secs" class="text-2xl sm:text-4xl font-black text-[#801326]">00</div><div class="fuente-negra-cursiva text-[10px] sm:text-[12px] uppercase text-black">Segs</div></div>
+                </div>
+
+                <div class="arrow-down-nav" onclick="scrollToId('locations-section')">
+                    <svg width="40" height="40" class="sm:w-[50px] sm:h-[50px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13l5 5 5-5M7 6l5 5 5-5"/></svg>
+                </div>
+            </section>
+
+            <!-- LUGARES -->
+            <section id="locations-section" class="section-block text-center border-t border-stone-100">
+                <div class="space-y-16 sm:space-y-20 w-full">
+                    <div>
+                        <h3 class="fuente-titulos-cursiva text-5xl sm:text-6xl mb-6">La Ceremonia</h3>
+                        <p class="fuente-negra-cursiva text-xl sm:text-2xl mb-2 px-6">Capilla Conjunto Residencial San Luis</p>
+                        <p class="fuente-negra-cursiva text-lg sm:text-xl opacity-60 mb-8">Soacha, Cundinamarca</p>
+                        <a href="https://maps.app.goo.gl/VZz1AQyMYdB5vRWL9" target="_blank" class="btn-principal">¿CÓMO LLEGAR?</a>
+                    </div>
+                    <div>
+                        <h3 class="fuente-titulos-cursiva text-5xl sm:text-6xl mb-6">La Recepción</h3>
+                        <p class="fuente-negra-cursiva text-xl sm:text-2xl mb-2 px-6">XUA PARRILLA</p>
+                        <p class="fuente-negra-cursiva text-lg sm:text-xl opacity-60 mb-8">Restaurante - Bar</p>
+                        <a href="https://maps.app.goo.gl/As2MLcLHaUqsy9Ry5" target="_blank" class="btn-principal">VER UBICACIÓN</a>
+                    </div>
+                </div>
+                <div class="arrow-down-nav" onclick="scrollToId('dress-section')">
+                    <svg width="40" height="40" class="sm:w-[50px] sm:h-[50px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13l5 5 5-5M7 6l5 5 5-5"/></svg>
+                </div>
+            </section>
+
+            <!-- VESTIMENTA Y CIERRE -->
+            <section id="dress-section" class="section-block text-center border-t border-stone-100">
+                <div class="w-full">
+                    <h3 class="fuente-titulos-cursiva text-5xl sm:text-6xl mb-4">Dress Code</h3>
+                    <p class="fuente-titulos-cursiva text-4xl sm:text-5xl mb-8">Formal</p>
+                    <p class="fuente-negra-cursiva text-lg sm:text-xl px-8 sm:px-10 mb-20 leading-relaxed">
+                        Nota: Los colores Blanco y Gris Perla están reservados exclusivamente para los novios.
+                    </p>
+
+                    <h3 class="fuente-titulos-cursiva text-6xl sm:text-7xl mb-8 px-4">¿Nos acompañas?</h3>
+                    <a href="https://forms.gle/4PHUV8WXTFn8dxRT6" target="_blank" class="btn-principal py-5 sm:py-6 text-xl sm:text-2xl">CONFIRMAR ASISTENCIA</a>
+                    <p class="fuente-negra-cursiva text-[10px] sm:text-xs mt-10 uppercase tracking-widest px-4">Favor confirmar antes del 13 de marzo</p>
+                </div>
+                
+                <div class="mt-24 sm:mt-32 pb-12">
+                    <p class="fuente-titulos-cursiva text-7xl sm:text-8xl">¡Te esperamos!</p>
+                    <div class="mt-8 sm:mt-12 flex justify-center gap-4 text-pink-300 text-2xl sm:text-3xl">
+                        <span>❤</span><span>❤</span><span>❤</span><span>❤</span><span>❤</span><span>❤</span>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+
+    <script>
+        let player;
+        let isPlaying = false;
+
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('player', {
+                height: '1', width: '1', videoId: 'zSnTagnwn-A',
+                playerVars: { 'autoplay': 0, 'controls': 0, 'loop': 1, 'playlist': 'zSnTagnwn-A', 'playsinline': 1 }
+            });
+        }
+
+        function toggleMusic() {
+            const icon = document.getElementById('music-icon');
+            if (isPlaying) { player.pauseVideo(); icon.style.opacity = '0.4'; }
+            else { player.playVideo(); icon.style.opacity = '1'; }
+            isPlaying = !isPlaying;
+        }
+
+        function scrollToId(id) { 
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: 'smooth' }); 
+        }
+
+        function createHeart() {
+            const container = document.getElementById('heartLayer');
+            const heart = document.createElement('div');
+            heart.className = 'heart-particle';
+            heart.style.left = Math.random() * 95 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
+            heart.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span style="font-size: 10px; font-weight: 800; color: #fb6f92; margin-top: -3px; font-family: 'Dancing Script';">21.03.26</span>`;
+            container.appendChild(heart);
+            setTimeout(() => heart.remove(), 8000);
+        }
+
+        function startExperience() {
+            if (player && player.playVideo) {
+                player.unMute();
+                player.setVolume(100);
+                player.playVideo();
+                isPlaying = true;
+                document.getElementById('music-control').classList.remove('hidden');
+            }
+
+            const intro = document.getElementById('intro');
+            intro.style.transition = 'all 1s cubic-bezier(0.4, 0, 0.2, 1)';
+            intro.style.opacity = '0';
+            intro.style.transform = 'scale(1.2) translateY(-40px)';
+            
+            setTimeout(() => {
+                intro.style.display = 'none';
+                const main = document.getElementById('mainContent');
+                main.classList.remove('hidden');
+                setTimeout(() => {
+                    main.style.opacity = '1';
+                    setInterval(createHeart, 800);
+                    updateTimer();
+                }, 50);
+            }, 900);
+        }
+
+        function updateTimer() {
+            const target = new Date("March 21, 2026 15:00:00").getTime();
+            const tick = () => {
+                const now = new Date().getTime();
+                const d = target - now;
+                if (d < 0) return;
+                document.getElementById("days").innerText = Math.floor(d / 86400000).toString().padStart(2, '0');
+                document.getElementById("hours").innerText = Math.floor((d % 86400000) / 3600000).toString().padStart(2, '0');
+                document.getElementById("mins").innerText = Math.floor((d % 3600000) / 60000).toString().padStart(2, '0');
+                document.getElementById("secs").innerText = Math.floor((d % 60000) / 1000).toString().padStart(2, '0');
+            };
+            tick();
+            setInterval(tick, 1000);
+        }
+    </script>
+</body>
+</html>
